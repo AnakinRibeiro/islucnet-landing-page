@@ -1,0 +1,875 @@
+/* ==========================================================================
+   iSLUCnet — Seções
+   Um bloco por seção da landing page, na mesma ordem do HTML.
+   Preencher conforme cada seção for construída.
+   ========================================================================== */
+
+/* ==========================================================================
+   Topbar  (Figma 175:741 — oculta no design desktop, manter para referência)
+   ========================================================================== */
+
+/* ==========================================================================
+   Header  (Figma 175:756)
+
+   Desktop (>=1024px): logo | links | CTA distribuídos com space-between,
+   reproduzindo as posições do Figma (logo em 0, links em 343.5, CTA em 972
+   dentro dos 1120px úteis).
+   Mobile: logo + hambúrguer; os links e o CTA vão para um painel suspenso.
+   ========================================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  height: var(--header-h);
+  background-color: var(--bg-background);
+  transition: box-shadow var(--dur) var(--ease);
+}
+
+/* Sombra só depois de rolar — no topo o header é branco puro, como no design */
+.header.is-scrolled {
+  box-shadow: var(--shadow-header);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
+/* --- Logo --- */
+.header__logo {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.header__logo img {
+  width: 118px;
+  height: auto; /* proporção 408:111 preservada */
+}
+
+/* --- Botão hambúrguer --- */
+.header__toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+}
+
+.header__toggle-bar {
+  width: 100%;
+  height: 2px;
+  background-color: var(--bg-fill-dark);
+  transition: transform var(--dur) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+
+/* Vira "X" quando o menu está aberto */
+.header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.header__toggle[aria-expanded="true"] .header__toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --- Navegação --- */
+.header__links {
+  display: flex;
+  flex-direction: column;
+}
+
+.header__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--text-primary);
+  font-weight: var(--fw-medium);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.header__link:hover,
+.header__link[aria-current="page"] {
+  color: var(--text-highlight);
+}
+
+.header__cta {
+  margin-top: var(--space-2);
+}
+
+/* --- Painel suspenso (mobile) ---
+   Escopo fechado no breakpoint: `visibility` é herdada, então se estas regras
+   valessem também no desktop elas esconderiam os links dentro do
+   `display: contents`. */
+@media (max-width: 1023.98px) {
+  .header__nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--gutter) var(--space-6);
+    background-color: var(--bg-background);
+    border-top: var(--border-w) solid var(--border-primary);
+    box-shadow: var(--shadow-menu);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease),
+      visibility var(--dur);
+  }
+
+  .header__nav.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Trava a rolagem do fundo enquanto o menu está aberto */
+  body.has-nav-open {
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 768px) {
+  .header__logo img {
+    width: 130px;
+  }
+}
+
+/* --- Navegação horizontal --- */
+@media (min-width: 1024px) {
+  .header__toggle {
+    display: none;
+  }
+
+  /* O <nav> deixa de ser uma caixa: os links e o CTA entram diretamente na
+     linha do header, permitindo o space-between exato do Figma. */
+  .header__nav {
+    display: contents;
+  }
+
+  .header__links {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  .header__link {
+    min-height: 0;
+  }
+
+  /* Sublinhado que cresce a partir do centro no hover */
+  .header__link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -6px;
+    height: 2px;
+    background-color: var(--bg-fill-highlight);
+    transform: scaleX(0);
+    transition: transform var(--dur-fast) var(--ease);
+  }
+
+  .header__link:hover::after,
+  .header__link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .header__cta {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .header__logo img {
+    width: 140px;
+  }
+}
+
+/* ==========================================================================
+   Hero  (Figma 175:770)
+
+   Foto ocupando toda a seção com o conteúdo por cima. No Figma a imagem já é
+   escura do lado esquerdo, onde fica o texto — o degradê abaixo só garante
+   contraste quando o recorte muda em telas estreitas.
+   ========================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: var(--space-16);
+  background-color: var(--neutral-9); /* cor de base enquanto a foto carrega */
+  color: var(--text-on-color-primary);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Em telas estreitas o recorte puxa para a esquerda, onde a foto é escura */
+  object-position: 25% center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 13, 13, 0.75) 0%,
+    rgba(13, 13, 13, 0.55) 60%,
+    rgba(13, 13, 13, 0.45) 100%
+  );
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.hero__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  align-items: flex-start;
+}
+
+.hero__title {
+  max-width: 797px; /* largura do bloco de título no Figma */
+  color: var(--text-on-color-primary);
+  /* Sem `balance`: as quebras naturais nesta largura são as do design */
+  text-wrap: normal;
+}
+
+.hero__subtitle {
+  max-width: 513px;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-h3);
+  color: var(--text-on-color-secondary);
+}
+
+/* --- Faixa de destaques --- */
+.hero__trust {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.trust-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.trust-item__value {
+  font-size: 1.75rem; /* 28px */
+  font-weight: var(--fw-bold);
+  line-height: 40px;
+  color: var(--text-on-color-primary);
+}
+
+.trust-item__label {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-on-color-secondary);
+}
+
+/* Em telas estreitas o CTA ocupa a largura toda (alvo de toque generoso) */
+@media (max-width: 639.98px) {
+  .hero__main .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: var(--space-20);
+  }
+
+  .hero__trust {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 136px; /* medida do Figma */
+  }
+
+  .hero__image {
+    object-position: center;
+  }
+
+  /* No desktop o texto fica sobre a parte já escura da foto: o degradê recua
+     para não clarear nem escurecer o lado direito além do design. */
+  .hero::after {
+    background: linear-gradient(
+      90deg,
+      rgba(13, 13, 13, 0.4) 0%,
+      rgba(13, 13, 13, 0.12) 45%,
+      rgba(13, 13, 13, 0) 70%
+    );
+  }
+
+  .hero__inner {
+    gap: var(--space-12);
+  }
+
+  .hero__main {
+    gap: var(--space-8);
+  }
+}
+
+/* ==========================================================================
+   Serviços  (Figma 175:796)
+
+   Grade de 2 colunas: 5 cards de serviço + 1 card escuro de chamada.
+   No Figma são três linhas de flex; aqui uma grade resolve o mesmo com a
+   vantagem de igualar a altura dos cards de cada linha automaticamente.
+   ========================================================================== */
+.services .section-header__title {
+  max-width: 680px; /* largura do título no Figma */
+}
+
+.services__grid {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+/* --- Card de serviço --- */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.service-card:hover {
+  border-color: var(--border-primary-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Caixa de 48px com fundo fill-muted e o glifo Phosphor de 32px dentro
+   (padding de 8px, como o iconContainer do Figma). */
+.service-card__icon {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  padding: var(--space-2);
+  background-color: var(--bg-fill-muted);
+  color: var(--text-highlight);
+}
+
+.service-card__text {
+  color: var(--text-secondary);
+}
+
+/* Empurra o link para a base: mesmo com descrições de alturas diferentes,
+   os links continuam alinhados entre os cards da mesma linha. */
+.service-card__link {
+  margin-top: auto;
+  align-self: flex-start; /* o alvo de clique acompanha o texto, não a coluna */
+}
+
+/* --- Card escuro de chamada --- */
+.service-cta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background-color: var(--bg-fill-dark);
+  border-radius: var(--radius);
+  color: var(--text-on-color-primary);
+}
+
+.service-cta__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--text-on-color-secondary);
+}
+
+.service-cta__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-h3);
+  color: var(--text-on-color-primary);
+}
+
+.service-cta__button {
+  align-self: flex-start;
+}
+
+@media (min-width: 768px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-card,
+  .service-cta {
+    padding: var(--space-8);
+  }
+}
+
+/* ==========================================================================
+   Sobre  (Figma 175:848)
+
+   Duas colunas: foto de 558px à esquerda e texto à direita. No Figma a foto é
+   `self-stretch`, ou seja, a altura dela vem da coluna de texto — por isso o
+   `align-items: stretch` no desktop em vez de uma altura fixa.
+   ========================================================================== */
+.about__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.about__visual {
+  overflow: hidden;
+  border-radius: var(--radius);
+  /* Empilhado, a foto não tem altura de referência: 3/2 é praticamente a
+     proporção original (1,53), então não sobra recorte no mobile. */
+  aspect-ratio: 3 / 2;
+}
+
+.about__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.about__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+}
+
+.about__cta {
+  align-self: flex-start;
+}
+
+@media (min-width: 1024px) {
+  .about__inner {
+    flex-direction: row;
+    align-items: stretch;
+    gap: var(--space-12);
+  }
+
+  .about__visual {
+    flex-shrink: 0;
+    width: 558px;
+    aspect-ratio: auto; /* a altura passa a vir da coluna de texto */
+  }
+
+  .about__text {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* ==========================================================================
+   Depoimentos  (Figma 175:859)
+
+   Três cards lado a lado no desktop. Abaixo de 1024px viram um carrossel com
+   scroll-snap — sem JS, usando o toque nativo, como pede o briefing.
+   ========================================================================== */
+.testimonials .section-header__title {
+  max-width: 420px; /* força a quebra em duas linhas, como no Figma */
+}
+
+.testimonials__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 85%; /* o card seguinte aparece pela metade e sinaliza o swipe */
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Sangra até a borda da tela sem desalinhar o conteúdo do container */
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  padding-block: 2px; /* evita que o contorno de foco seja cortado */
+}
+
+.testimonial {
+  display: flex;
+  min-height: 204px;
+  padding: var(--space-6);
+  scroll-snap-align: start;
+  /* Ao contrário dos cards de serviço, aqui o design não usa sombra */
+  box-shadow: none;
+}
+
+.testimonial__figure {
+  display: flex;
+  flex: 1;
+  min-width: 0; /* sem isto o nome sem quebra de linha estica o card */
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* A citação é escura como o nome do autor — no Figma o depoimento não usa o
+   cinza de apoio (o arquivo aplica fill-dark, de mesmo valor que text-primary). */
+.testimonial__quote {
+  color: var(--text-primary);
+}
+
+.testimonial__author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: var(--fw-medium);
+  color: var(--text-primary);
+}
+
+/* Uma linha só, com "…" quando não couber: é o que mantém o card em 204px,
+   como no Figma. O texto completo continua no HTML para leitores de tela. */
+.testimonial__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.testimonial__avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-fill-dark);
+}
+
+.testimonials__cta {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .testimonials__track {
+    grid-auto-flow: row;
+    /* minmax(0, …) e não 1fr: o nome do autor não quebra linha, e o mínimo
+       automático de `1fr` deixaria a coluna crescer até caber o texto todo. */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+    padding-block: 0; /* sem rolagem aqui, o respiro do foco não é necessário */
+  }
+}
+
+/* ==========================================================================
+   FAQ  (Figma 181:997)
+
+   Acordeão em <details> nativo. O "+" do design vira "×" girando 45°, então
+   um único ícone atende os dois estados.
+   ========================================================================== */
+.faq__body {
+  max-width: 780px;
+  margin-top: var(--space-10);
+  margin-inline: auto;
+}
+
+.faq__item {
+  border-bottom: var(--border-w) solid var(--border-primary);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: var(--space-5);
+  color: var(--text-primary);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  list-style: none; /* remove o triângulo padrão do <summary> */
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--text-primary);
+  transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+/* Aberto: o "+" gira e vira "×" vermelho */
+.faq__item[open] .faq__icon {
+  transform: rotate(45deg);
+  color: var(--text-highlight);
+}
+
+.faq__answer {
+  max-width: 700px;
+  padding-bottom: var(--space-5);
+  color: var(--text-secondary);
+}
+
+.faq__cta {
+  margin-top: var(--space-8);
+  color: var(--text-primary);
+  font-weight: var(--fw-medium);
+  text-align: center;
+}
+
+/* Abertura animada onde o navegador suporta; onde não, abre direto. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq__item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size var(--dur) var(--ease),
+      content-visibility var(--dur) allow-discrete;
+  }
+
+  .faq__item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ==========================================================================
+   CTA final  (Figma 175:914)
+
+   Bloco de 472px com a foto sangrando na seção inteira e o conteúdo
+   centralizado por cima. A foto é escura em toda a área visível (luminância
+   média ~10/255), então — ao contrário do Hero — não precisa de degradê para
+   garantir contraste.
+   ========================================================================== */
+.final-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+}
+
+.final-cta__image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.final-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.final-cta__title {
+  max-width: 640px; /* largura do bloco de título no Figma */
+}
+
+.final-cta__text {
+  max-width: 480px;
+  font-weight: var(--fw-medium);
+}
+
+/* 24px + os 16px de `gap` = os 40px do Figma (lá o espaço extra vem de um
+   frame vazio de 8px entre o texto e o botão). */
+.final-cta__button {
+  margin-top: var(--space-6);
+}
+
+/* ==========================================================================
+   Footer  (Figma 175:920)
+
+   Quatro colunas (marca 360 | 240 | 240 | resto) separadas por 40px, com um
+   divisor antes da linha de copyright. O respiro de baixo (24px) vem do
+   `padding-block` dessa última linha, como no Figma — daí o footer só ter
+   padding no topo.
+   ========================================================================== */
+.footer {
+  padding-top: var(--section-py);
+  background-color: var(--bg-background);
+}
+
+.footer__top {
+  display: grid;
+  gap: var(--space-8);
+  padding-bottom: var(--space-14);
+  border-bottom: var(--border-w) solid var(--border-primary);
+}
+
+/* --- Coluna da marca --- */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.footer__logo {
+  display: flex;
+  align-self: flex-start;
+}
+
+.footer__logo img {
+  width: 156px;
+  height: auto; /* proporção 408:111 preservada */
+}
+
+.footer__about {
+  max-width: 320px; /* largura do parágrafo no Figma */
+  color: var(--text-secondary);
+}
+
+/* --- Colunas de links --- */
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.footer__col-title {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  color: var(--text-primary);
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  color: var(--text-secondary);
+}
+
+.footer__link {
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.footer__link:hover {
+  color: var(--text-highlight);
+}
+
+/* --- Linha de copyright --- */
+.footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+}
+
+.footer__copy {
+  color: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .footer__top {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-10);
+  }
+
+  .footer__bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Acima de 1024px as quatro colunas do Figma entram na mesma linha:
+   360 + 40 + 240 + 40 + 240 + 40 + 160 = 1120px */
+@media (min-width: 1024px) {
+  .footer__top {
+    grid-template-columns: 360px 240px 240px minmax(0, 1fr);
+  }
+}
+
+
+/* ==========================================================================
+   Botão flutuante do WhatsApp  (Figma: node 343:25)
+
+   Círculo de 52x52 com 12px de padding em volta do ícone de 28x28.
+   Fica acima do header (--z-float) para não sumir ao rolar.
+   ========================================================================== */
+.whatsapp-fab {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--z-float);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--whatsapp);
+  color: var(--neutral-white);
+  /* Sombra leve: não está no Figma, mas separa o botão do conteúdo que rola
+     por baixo. Para deixar 100% igual ao Figma, é só remover estas 2 linhas. */
+  box-shadow: 0 4px 14px rgba(13, 13, 13, 0.18);
+  transition: background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.whatsapp-fab:hover {
+  background-color: var(--whatsapp-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(13, 13, 13, 0.26);
+}
+
+.whatsapp-fab:active {
+  transform: translateY(0);
+}
+
+.whatsapp-fab__icon {
+  display: block;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+}
+
+@media (min-width: 768px) {
+  .whatsapp-fab {
+    right: var(--space-8);
+    bottom: var(--space-8);
+  }
+}
+
+/* Sem movimento no hover para quem pediu menos animação */
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-fab:hover {
+    transform: none;
+  }
+}

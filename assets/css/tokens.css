@@ -1,0 +1,147 @@
+/* ==========================================================================
+   iSLUCnet — Design tokens
+   Espelha as variáveis do Figma (iSLUCnet, node 175:740) em duas camadas:
+
+   1. Primitivas  (Primitive/Colors/*) — a paleta crua, escalas de 0 a 9.
+      Não usar direto nas seções: servem de base para a camada de tema.
+   2. Tema        (Theme/Background, Theme/Text, Theme/Border) — o significado
+      de cada cor. É esta camada que o CSS das seções consome.
+
+   Trocar um valor primitivo aqui reflete em todo o site.
+   ========================================================================== */
+
+:root {
+  /* ---------- Primitive/Colors/Brand ---------- */
+  /* Escala do vermelho iSLUCnet; o 5 é a cor base da marca. */
+  --brand-0: #faeeed;
+  --brand-1: #e6c7c6;
+  --brand-2: #d39f9e;
+  --brand-3: #bf7877;
+  --brand-4: #ac504f;
+  --brand-5: #982928;
+  --brand-6: #7a2120;
+  --brand-7: #5b1918;
+  --brand-8: #3d1010;
+  --brand-9: #1e0808;
+
+  /* ---------- Primitive/Colors/Neutral ---------- */
+  --neutral-0: #f2f2f2;
+  --neutral-1: #d9d9d9;
+  --neutral-2: #bfbfbf;
+  --neutral-3: #a6a6a6;
+  --neutral-4: #8c8c8c;
+  --neutral-5: #737373;
+  --neutral-6: #595959;
+  --neutral-7: #404040;
+  --neutral-8: #262626;
+  --neutral-9: #0d0d0d;
+  --neutral-white: #ffffff;
+
+  /* ---------- Theme/Background ---------- */
+  --bg-background: var(--neutral-white); /* fundo padrão de seção, header e cards */
+  --bg-section: var(--neutral-0);        /* fundo de seção alternada */
+  --bg-fill-muted: var(--brand-0);       /* preenchimento suave da marca */
+  --bg-fill-highlight: var(--brand-5);   /* CTAs, barras e detalhes da marca */
+  --bg-fill-dark: var(--neutral-8);      /* blocos escuros (card de chamada, CTA final) */
+  --bg-fill-highlight-hover: var(--brand-6); /* hover dos preenchimentos da marca */
+
+  /* ---------- Theme/Text ---------- */
+  --text-primary: var(--neutral-8);      /* títulos, nav, texto forte */
+  --text-secondary: var(--neutral-5);    /* parágrafos, texto de apoio */
+  --text-highlight: var(--brand-5);      /* eyebrows e links da marca */
+  /* Sem equivalente no Figma: hover de links, na mesma lógica do fill-highlight-hover */
+  --text-highlight-hover: var(--brand-6);
+  --text-on-color-primary: var(--neutral-0);  /* texto sobre vermelho / bloco escuro */
+  --text-on-color-secondary: #dbdbdb;         /* texto de apoio sobre fundo escuro */
+
+  /* ---------- Theme/Border ---------- */
+  --border-primary: #dbdbdb;
+  /* Sem equivalente no Figma: borda dos cards de serviço no hover */
+  --border-primary-hover: var(--neutral-2);
+
+  /* ---------- Marcas externas ----------
+     Verde do botão flutuante do WhatsApp, como está no Figma (node 343:25),
+     mais uma versão escurecida para o hover.
+     Fica fora da escala do design system de propósito: é cor de terceiro. */
+  --whatsapp: #0bc438;
+  --whatsapp-dark: #09a72f;
+
+  /* ---------- Tipografia ---------- */
+  /* Font/Primary */
+  --font-primary: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Escala fluida: o valor máximo é o do Figma (desktop 1440) */
+  --fs-h1: clamp(2.125rem, 1.35rem + 3.44vw, 3.875rem);   /* 34 → 62px */
+  --lh-h1: 1.29;                                           /* 80/62 */
+  --fs-h2: clamp(1.75rem, 1.47rem + 1.25vw, 2.5rem);       /* 28 → 40px */
+  --lh-h2: 1.3;                                            /* 52/40 */
+  --fs-h3: 1.25rem;                                        /* 20px */
+  --lh-h3: 1.6;                                            /* 32/20 */
+  --fs-body: 1rem;                                         /* 16px */
+  --lh-body: 1.625;                                        /* 26/16 */
+  --fs-eyebrow: 1rem;                                      /* 16px */
+  --tracking-eyebrow: 0.18em;                              /* letterSpacing 18% */
+
+  /* ---------- Espaçamento (grid de 4px) ---------- */
+  --space-1: 0.25rem;   /* 4  */
+  --space-2: 0.5rem;    /* 8  */
+  --space-3: 0.75rem;   /* 12 */
+  --space-4: 1rem;      /* 16 */
+  --space-5: 1.25rem;   /* 20 */
+  --space-6: 1.5rem;    /* 24 */
+  --space-8: 2rem;      /* 32 */
+  --space-10: 2.5rem;   /* 40 */
+  --space-12: 3rem;     /* 48 */
+  --space-14: 3.5rem;   /* 56 */
+  --space-16: 4rem;     /* 64 */
+  --space-20: 5rem;     /* 80 */
+
+  /* ---------- Layout ---------- */
+  /* Largura útil do Figma em 1440. Os frames "Inner" do design têm
+     max-width: 1280 — decisão do projeto: manter 1120 em qualquer viewport. */
+  --content-max: 1120px;
+  --gutter: var(--space-6);           /* recuo lateral (mobile) */
+  --section-py: 3.5rem;               /* respiro vertical de seção (mobile) */
+  --header-h: 64px;                   /* altura do header fixo (mobile) */
+
+  /* ---------- Forma e profundidade ---------- */
+  --radius: 2px;                      /* cards e blocos */
+  --radius-button: 0;                 /* botões do design têm canto reto */
+  --radius-pill: 999px;
+  --border-w: 1px;
+  --shadow-card: 0 2px 8px rgba(13, 13, 13, 0.06);
+  --shadow-card-hover: 0 6px 20px rgba(13, 13, 13, 0.1);
+  --shadow-header: 0 1px 0 rgba(13, 13, 13, 0.08);
+  --shadow-menu: 0 12px 24px rgba(13, 13, 13, 0.08);
+
+  /* ---------- Movimento ---------- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+
+  /* ---------- Camadas ---------- */
+  --z-header: 100;
+  --z-menu: 200;
+  --z-float: 300;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--space-10);        /* 40px */
+    --section-py: var(--space-16);    /* 64px */
+    --header-h: 72px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --gutter: var(--space-20);        /* 80px → reproduz os 160px do Figma em 1440 */
+    --section-py: var(--space-20);    /* 80px, como no Figma */
+    --header-h: 80px;
+  }
+}
